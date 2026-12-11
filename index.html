@@ -800,6 +800,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   let manual = false;
   function relogio() { const [hh, mm] = lisboa(); horaEl.textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); if (!manual) setPhase(faseDe(hh)); }
   btns.forEach(b => b.addEventListener('click', () => { manual = true; setPhase(b.dataset.p); }));
+  try { const q = new URLSearchParams(location.search).get('fase'); if (q && nomes[q]) { manual = true; setPhase(q); } } catch (e) {}
   relogio(); setInterval(relogio, 20000);
 
   // ---------- um dia na praia: scroll → hora → custo ----------
