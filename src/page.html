@@ -18,7 +18,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+html.smooth{scroll-behavior:smooth}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 body{background:var(--areia);color:var(--tinta);font:16px/1.55 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite)}
 a{color:inherit}
@@ -84,8 +85,8 @@ header nav a:hover::after{transform:scaleX(1)}
 @keyframes float{from{transform:translateY(30px)}to{transform:none}}
 .product svg{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 40px rgba(6,17,27,.35))}
 .callout{position:relative;z-index:3;align-self:center;display:flex;flex-direction:column;gap:6px;color:var(--word);max-width:220px}
-.callout.l{justify-self:start;margin-bottom:22%}
-.callout.r{justify-self:end;text-align:right;margin-bottom:40%}
+.callout.l{justify-self:start;margin-bottom:8%}
+.callout.r{justify-self:end;text-align:right;margin-bottom:16%}
 .callout b{font:500 clamp(22px,2.4vw,34px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .callout .mono{opacity:.75}
 .callout::before{content:"";height:1px;width:46px;background:currentColor;opacity:.6}
@@ -413,7 +414,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <li class="step on" data-t="580"><time>09:40</time><h3>Chegas à praia.</h3><p>O terminal à entrada mostra quantos cacifos estão livres. Hoje são sete.</p><span class="price mono">0,00 €</span></li>
         <li class="step" data-t="582"><time>09:42</time><h3>Lês o QR. O cacifo abre.</h3><p>Guardas o telemóvel, a carteira e as chaves do carro. Fechas a porta e a luz passa a laranja.</p><span class="price mono">Mínimo · 0,50 €</span></li>
         <li class="step" data-t="675"><time>11:15</time><h3>Vais à água sem olhar para trás.</h3><p>Sem pulseira de borracha com chave, sem pedir a ninguém para ficar a ver as coisas.</p><span class="price mono">93 min · 1,86 €</span></li>
-        <li class="step" data-t="785"><time>13:05</time><h3>Abres para ir almoçar.</h3><p>Tiras a carteira e voltas a fechar. Podes abrir quantas vezes quiseres: continua a ser o mesmo aluguer.</p><span class="price mono">203 min · 4,06 €</span></li>
+        <li class="step" id="almoco" data-t="785"><time>13:05</time><h3>Abres para ir almoçar.</h3><p>Tiras a carteira e voltas a fechar. Podes abrir quantas vezes quiseres: continua a ser o mesmo aluguer.</p><span class="price mono">203 min · 4,06 €</span></li>
         <li class="step capstep" data-t="882"><time>14:42</time><h3>Chegas ao <em>teto de 6 €.</em></h3><p>A partir daqui o resto do dia já não custa mais nada.</p><span class="price mono">300 min · 6,00 €</span></li>
         <li class="step" data-t="1060"><time>17:40</time><h3>Terminas na app.</h3><p>O pagamento sai por MB WAY ou cartão e o cacifo fica livre para a próxima pessoa. Oito horas de praia, seis euros.</p><span class="price mono">478 min · 6,00 €</span></li>
       </ol>
@@ -573,6 +574,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <script>
 (() => {
   document.documentElement.classList.add('js');
+  addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 400));
 {{SVGJS}}
 
   // alçado técnico: grelha 4×3 de portas
@@ -608,20 +610,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   const st = document.getElementById('status'), lkst = document.getElementById('lkst'), screen = document.getElementById('screen');
   const fala = ['Sete cacifos livres na entrada norte.', 'Cacifo 07 fechado. Boa praia.', 'Estás na água há 1 h 33 min.', 'Cacifo aberto às 13:05 e fechado outra vez.', 'Chegaste ao teto. O resto do dia é por nossa conta.', 'Pagamento feito: 6,00 €. Até amanhã.'];
   const ceu = t => t < 720 ? ['#1D4A6E', '#0A1E30'] : t < 960 ? ['#1C5A85', '#0B2236'] : ['#5A3C5E', '#1A1424'];
-  let last = -1;
+  let last = -1, pin = 0;
+  try { const q = +new URLSearchParams(location.search).get('hora'); if (q >= T0 && q <= T1) pin = q; } catch (e) {}
   function day() {
     const first = steps[0].getBoundingClientRect(), lastR = steps[steps.length - 1].getBoundingClientRect();
     const mid = innerHeight * .5, span = (lastR.top + lastR.height / 2) - (first.top + first.height / 2);
     const k = Math.min(1, Math.max(0, (mid - (first.top + first.height / 2)) / (span || 1)));
     // interpola a hora entre os pontos de cada passo
     const ts = steps.map(s => +s.dataset.t), seg = k * (ts.length - 1), i = Math.min(ts.length - 2, Math.floor(seg));
-    const t = Math.round(ts[i] + (ts[i + 1] - ts[i]) * (seg - i));
+    let t = Math.round(ts[i] + (ts[i + 1] - ts[i]) * (seg - i));
+    if (pin) t = pin;
     const m = Math.max(0, t - START), c = t < START ? 0 : preco(m);
     clock.textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
     cost.textContent = euro(c); meter.style.width = (c / 6 * 100) + '%'; meter.classList.toggle('cap', c >= 6);
     lkst.textContent = t < START ? 'Livre' : t >= T1 ? 'Livre outra vez' : 'Fechado · app ativa';
     const [a, b] = ceu(t); screen.style.setProperty('--ps1', a); screen.style.setProperty('--ps2', b);
-    let on = 0; steps.forEach((s, j) => { const r = s.getBoundingClientRect(); if (r.top < mid) on = j; });
+    let on = 0; steps.forEach((s, j) => { const r = s.getBoundingClientRect(); if (pin ? +s.dataset.t <= pin : r.top < mid) on = j; });
     if (on !== last) { steps.forEach((s, j) => s.classList.toggle('on', j === on)); st.textContent = fala[on]; last = on; }
   }
   let raf = 0; const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; day(); }); };
