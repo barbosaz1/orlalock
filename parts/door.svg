@@ -1,0 +1,25 @@
+      <svg viewBox="0 0 300 360" role="img" aria-label="Porta do cacifo 07 com leitor NFC, luz verde e código QR">
+        <rect x="0" y="0" width="300" height="360" fill="url(#steelFront)"/>
+        <rect x="0" y="0" width="300" height="360" fill="#fff" filter="url(#brushH)" opacity=".4"/>
+        <rect x="-160" y="8" width="174" height="344" fill="#59636B"/><rect x="-160" y="10" width="170" height="340" fill="url(#doorG)"/>
+        <rect x="286" y="8" width="174" height="344" fill="#59636B"/><rect x="290" y="10" width="170" height="340" fill="url(#doorG)"/>
+        <rect x="22" y="8" width="256" height="344" rx="2" fill="#4E5860"/>
+        <rect x="25" y="11" width="250" height="338" rx="2" fill="url(#doorG)"/>
+        <rect x="25" y="11" width="250" height="338" fill="#fff" filter="url(#brushH)" opacity=".55"/>
+        <path d="M25 349 V11 H275" fill="none" stroke="#fff" stroke-width="1.6"/>
+        <path d="M275 11 V349 H25" fill="none" stroke="#7E8A93" stroke-width="1.6"/>
+        <g fill="#A7B0B8" stroke="#727D86" stroke-width=".6"><circle cx="34" cy="20" r="3"/><circle cx="266" cy="20" r="3"/><circle cx="34" cy="340" r="3"/><circle cx="266" cy="340" r="3"/></g>
+        <g stroke="#5D6770" stroke-width=".8"><path d="M32 20h4M264 20h4M32 340h4M264 340h4"/></g>
+        <text x="47.6" y="69.6" fill="#fff" font-family="Inter Tight, Arial" font-weight="600" font-size="40">07</text>
+        <text x="47" y="69" fill="#6E7A84" font-family="Inter Tight, Arial" font-weight="600" font-size="40">07</text>
+        <g id="dvents"></g>
+        <rect x="44" y="150" width="20" height="96" rx="10" fill="#636E77"/>
+        <rect x="47" y="153" width="14" height="90" rx="7" fill="url(#metalV)"/>
+        <rect x="174" y="140" width="70" height="98" rx="10" fill="url(#padG)"/>
+        <rect x="176" y="142" width="66" height="24" rx="8" fill="#fff" opacity=".09"/>
+        <g fill="none" stroke="#CFE6F5" stroke-width="2.6" stroke-linecap="round" opacity=".9"><path d="M200 176 a12 12 0 0 1 0 22"/><path d="M207 170 a20 20 0 0 1 0 34"/><path d="M214 164 a28 28 0 0 1 0 46"/><path d="M193 182 a5 5 0 0 1 0 10"/></g>
+        <circle cx="209" cy="222" r="4.5" fill="#3DDC84" filter="url(#glow)"/>
+        <g filter="url(#drop)"><rect x="168" y="262" width="80" height="80" fill="#fff"/></g>
+        <g id="qr"></g>
+        <text x="47" y="330" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1" fill="#6E7A84">CACIFO 07</text>
+      </svg>

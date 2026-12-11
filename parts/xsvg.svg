@@ -1,0 +1,49 @@
+        <svg viewBox="0 0 640 520" aria-hidden="true">
+          <g class="part" data-k="0">
+            <path d="M114 154 L424 154 L526 86 L216 86 Z" fill="url(#metalH)" filter="url(#drop)"/>
+            <path d="M122 149 L418 149 L512 90 L222 90 Z" fill="url(#cellG)"/>
+            <g id="xcells" stroke="rgba(190,215,240,.42)" stroke-width=".9"></g>
+            <path d="M250 149 L300 149 L392 90 L352 90 Z" fill="url(#glare)"/>
+          </g>
+          <g class="part" data-k="1">
+            <rect x="150" y="186" width="120" height="52" rx="4" fill="url(#metalH)" filter="url(#drop)"/>
+            <rect x="270" y="202" width="34" height="18" rx="2" fill="url(#metalV)"/>
+            <rect x="160" y="196" width="60" height="12" rx="2" fill="#1B242C"/>
+            <circle cx="244" cy="212" r="10" fill="#2B343C"/><circle cx="244" cy="212" r="4" fill="#C9D0D6"/>
+            <rect x="160" y="216" width="70" height="14" rx="2" fill="url(#pcbG)"/>
+            <g fill="none" stroke="url(#copper)" stroke-width="1.4"><rect x="312" y="190" width="54" height="42" rx="8"/><rect x="317" y="195" width="44" height="32" rx="6"/><rect x="322" y="200" width="34" height="22" rx="4"/></g>
+            <path d="M304 211 H312" stroke="#C98A45" stroke-width="2"/>
+          </g>
+          <g class="part" data-k="2">
+            <rect x="380" y="196" width="124" height="74" rx="3" fill="url(#pcbG)" filter="url(#drop)"/>
+            <rect x="408" y="206" width="54" height="44" rx="2" fill="url(#metalV)"/>
+            <text x="435" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="#4C565E">ESP32-WROOM</text>
+            <path d="M466 208 h10 v8 h-6 v8 h6 v8 h-6 v8 h10" fill="none" stroke="#E2B86C" stroke-width="1.6"/>
+            <g id="pins" fill="#D7B25A"></g>
+            <g fill="none" stroke="#2C8A5F" stroke-width="1"><path d="M390 258 H408 L414 252"/><path d="M462 258 H480 L486 264"/><path d="M394 214 V240"/></g>
+            <rect x="490" y="226" width="14" height="16" rx="1" fill="url(#metalV)"/>
+          </g>
+          <g class="part" data-k="3">
+            <rect x="160" y="276" width="124" height="52" rx="6" fill="#1E262D" filter="url(#drop)"/>
+            <rect x="160" y="276" width="124" height="10" rx="5" fill="#fff" opacity=".07"/>
+            <rect x="186" y="230" width="7" height="48" rx="3.5" fill="#15191D"/><rect x="248" y="238" width="7" height="40" rx="3.5" fill="#15191D"/>
+            <g filter="url(#glow)"><circle cx="178" cy="312" r="2.4" fill="#3DDC84"/><circle cx="190" cy="312" r="2.4" fill="#3DDC84"/><circle cx="202" cy="312" r="2.4" fill="#FFB020"/></g>
+            <rect x="240" y="306" width="30" height="10" rx="1.5" fill="#0B0F12"/>
+            <text x="250" y="298" font-family="JetBrains Mono, monospace" font-size="7" fill="#7D8B96">4G LTE</text>
+          </g>
+          <g class="part" data-k="4">
+            <rect x="320" y="288" width="160" height="78" rx="5" fill="#26303A" filter="url(#drop)"/>
+            <rect x="320" y="306" width="160" height="34" fill="#2F8FC8"/>
+            <text x="332" y="327" font-family="JetBrains Mono, monospace" font-size="9" fill="#fff" letter-spacing="1">LiFePO4 · 12 V · 100 Ah</text>
+            <rect x="338" y="278" width="18" height="12" rx="2" fill="#C33D2A"/><rect x="444" y="278" width="18" height="12" rx="2" fill="#1A1F24"/>
+            <rect x="320" y="288" width="160" height="8" rx="4" fill="#fff" opacity=".08"/>
+          </g>
+          <g class="part" data-k="5">
+            <rect x="116" y="380" width="408" height="118" fill="url(#steelFront)" filter="url(#drop)"/>
+            <rect x="116" y="380" width="408" height="118" fill="#fff" filter="url(#brushH)" opacity=".45"/>
+            <g id="xdoors"></g>
+            <rect x="420" y="388" width="94" height="102" rx="3" fill="url(#termG)"/>
+            <rect x="428" y="396" width="78" height="40" rx="2" fill="url(#glassG)"/>
+            <rect x="452" y="448" width="30" height="30" rx="4" fill="url(#keyG)"/>
+          </g>
+        </svg>

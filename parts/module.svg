@@ -1,0 +1,52 @@
+      <svg viewBox="0 0 560 540" role="img" aria-label="Módulo OrlaLock com 12 cacifos, terminal e painel solar">
+        <ellipse cx="270" cy="512" rx="270" ry="26" fill="url(#ground)"/>
+        <ellipse cx="250" cy="512" rx="190" ry="8" fill="#000" opacity=".7" filter="url(#soft)"/>
+        <!-- suportes e painel solar -->
+        <path d="M120 110 V86 M340 110 V86 M432 72 V50" stroke="url(#metalV)" stroke-width="6"/>
+        <path d="M62 96 L394 96 L462 42 L146 42 Z" fill="url(#metalH)"/>
+        <path d="M70 91 L388 91 L452 46 L150 46 Z" fill="url(#cellG)"/>
+        <g id="cells" stroke="rgba(190,215,240,.38)" stroke-width=".8"></g>
+        <path d="M196 91 L244 91 L326 46 L292 46 Z" fill="url(#glare)"/>
+        <path d="M62 96 L394 96" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
+        <!-- lado -->
+        <path d="M404 110 L470 72 L470 470 L404 508 Z" fill="url(#sideG)"/>
+        <path d="M404 110 L470 72 L470 470 L404 508 Z" fill="#fff" filter="url(#brushV)" opacity=".14"/>
+        <g stroke="#2F383F" stroke-width="2.4" stroke-linecap="round"><path d="M420 132 L456 111"/><path d="M420 140 L456 119"/><path d="M420 148 L456 127"/><path d="M420 156 L456 135"/><path d="M420 164 L456 143"/></g>
+        <g stroke="#B7C1C9" stroke-width=".8" stroke-opacity=".5"><path d="M420 134 L456 113"/><path d="M420 142 L456 121"/><path d="M420 150 L456 129"/><path d="M420 158 L456 137"/><path d="M420 166 L456 145"/></g>
+        <path d="M470 74 V470" stroke="#9BD1EE" stroke-opacity=".55" stroke-width="1.6"/>
+        <!-- topo -->
+        <path d="M60 110 L404 110 L470 72 L126 72 Z" fill="url(#topG)"/>
+        <path d="M60 110 L404 110 L470 72" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>
+        <!-- frente -->
+        <rect x="60" y="110" width="344" height="398" fill="url(#steelFront)"/>
+        <rect x="60" y="110" width="344" height="398" fill="#fff" filter="url(#brushH)" opacity=".22"/>
+        <path d="M404 110 V508" stroke="#7F8A93" stroke-width="1.2"/>
+        <text x="72" y="120.5" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.4" fill="#7A858E">ORLALOCK · MÓDULO A · 12</text>
+        <g id="doors"></g>
+        <!-- grelha de ventilação inferior -->
+        <g id="kick"></g>
+        <!-- terminal -->
+        <rect x="316" y="122" width="78" height="372" rx="3" fill="url(#termG)"/>
+        <rect x="316.5" y="122.5" width="77" height="371" rx="3" fill="none" stroke="#fff" stroke-opacity=".09"/>
+        <path d="M352 134 v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#8FA0AD" stroke-width="1.2"/><rect x="350" y="133.5" width="10" height="7" rx="1.2" fill="#8FA0AD"/>
+        <rect x="323" y="146" width="64" height="98" rx="4" fill="#04080C"/>
+        <rect x="327" y="150" width="56" height="90" rx="2" fill="url(#glassG)"/>
+        <text x="355" y="186" text-anchor="middle" fill="#fff" font-family="Inter Tight, Arial" font-weight="600" font-size="27">07</text>
+        <text x="355" y="203" text-anchor="middle" fill="#9BD1EE" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1.2">LIVRES</text>
+        <rect x="335" y="214" width="40" height="3" fill="#20384C"/><rect x="335" y="214" width="23" height="3" fill="#2F8FC8"/>
+        <text x="355" y="230" text-anchor="middle" fill="#6E8FA6" font-family="JetBrains Mono, monospace" font-size="5.5" letter-spacing=".8">0,02 € / MIN</text>
+        <path d="M327 150 L357 150 L327 196 Z" fill="#fff" opacity=".07"/>
+        <rect x="329" y="256" width="52" height="48" rx="5" fill="url(#keyG)"/>
+        <rect x="329.5" y="256.5" width="51" height="47" rx="5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+        <g fill="none" stroke="#DDEBF5" stroke-width="1.6" stroke-linecap="round" opacity=".85"><path d="M348 272 a9 9 0 0 1 0 16"/><path d="M353 268 a14 14 0 0 1 0 24"/><path d="M358 264 a19 19 0 0 1 0 32"/><path d="M343 276 a4 4 0 0 1 0 8"/></g>
+        <g id="keys"></g>
+        <rect x="333" y="398" width="44" height="5" rx="1" fill="#05080B"/><rect x="333" y="403" width="44" height=".8" fill="#fff" opacity=".15"/>
+        <rect x="329" y="436" width="52" height="24" rx="3" fill="url(#btnG)" filter="url(#drop)"/>
+        <rect x="330" y="437" width="50" height="5" rx="2" fill="#fff" opacity=".22"/>
+        <text x="355" y="452" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1.2">PAGAR</text>
+        <g id="grille" fill="#0A0F13"></g>
+        <!-- base -->
+        <rect x="56" y="506" width="352" height="12" fill="#2C353C"/>
+        <path d="M408 506 L474 468 L474 480 L408 518 Z" fill="#1D242A"/>
+        <rect x="56" y="506" width="352" height="1.2" fill="#fff" opacity=".18"/>
+      </svg>
