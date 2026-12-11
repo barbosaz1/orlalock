@@ -63,7 +63,8 @@ header nav a:hover::after{transform:scaleX(1)}
 .hero[data-phase="manha"]{--s1:#7FA9CF;--s2:#F2C9A8;--s3:#F6E6D6;--word:#0F3C60;--sun:#FFE2B0;--glow:rgba(255,210,150,.7)}
 .hero[data-phase="tarde"]{--s1:#6FB3DD;--s2:#BFE0F0;--s3:#EAF3F3;--word:#0F3C60;--sun:#FFF8E1;--glow:rgba(255,250,225,.75)}
 .hero[data-phase="poente"]{--s1:#2A3F6B;--s2:#C46A5B;--s3:#F2A766;--word:#FFF2E6;--sun:#FFD08A;--glow:rgba(255,170,90,.75)}
-.hero[data-phase="noite"]{--s1:#040B14;--s2:#0B2236;--s3:#123552;--word:#EAF4FA;--sun:#E8EEF2;--glow:rgba(200,225,245,.35)}
+.hero[data-phase="noite"]{--s1:#040B14;--s2:#0B2236;--s3:#123552;--word:#EAF4FA;--sun:#DCE6EE;--glow:rgba(200,225,245,.25)}
+.hero[data-phase="noite"] .sun{width:clamp(44px,5vw,70px)}
 .sun{position:absolute;left:var(--sunx);top:var(--suny);width:clamp(70px,9vw,130px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 80px 30px var(--glow);transform:translate(-50%,-50%);transition:left 1.4s var(--ease),top 1.4s var(--ease),background 1.2s,box-shadow 1.2s;z-index:-1}
 .stars{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 44% 26%,#fff,transparent),radial-gradient(1px 1px at 63% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 78% 30%,#fff,transparent),radial-gradient(1px 1px at 88% 9%,#fff,transparent),radial-gradient(1px 1px at 6% 40%,#fff,transparent),radial-gradient(1.3px 1.3px at 52% 6%,#fff,transparent),radial-gradient(1px 1px at 94% 44%,#fff,transparent)}
 .hero[data-phase="noite"] .stars{opacity:.9}
@@ -580,7 +581,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   // ---------- céu segundo a hora em Portugal ----------
   const hero = document.getElementById('hero'), horaEl = document.getElementById('hora'), faseEl = document.getElementById('fase');
   const nomes = { manha: 'Manhã de praia', tarde: 'Tarde de praia', poente: 'Pôr do sol', noite: 'Noite, cacifos recolhidos' };
-  const sol = { manha: ['22%', '58%'], tarde: ['64%', '20%'], poente: ['86%', '66%'], noite: ['84%', '16%'] };
+  const sol = { manha: ['22%', '58%'], tarde: ['64%', '20%'], poente: ['86%', '66%'], noite: ['88%', '7%'] };
   const btns = [...document.querySelectorAll('.phases button')];
   function setPhase(p) {
     hero.dataset.phase = p; faseEl.textContent = nomes[p];
